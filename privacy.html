@@ -96,7 +96,7 @@
 
   <div class="content">
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective date: November 6, 2026</p>
+    <p class="effective">Effective date: November 22, 2026</p>
 
     <p>Gamified Lives ("we", "us", or "our") operates the Gamified Lives mobile application (the "App"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use the App.</p>
 
@@ -108,7 +108,7 @@
       <li><strong>Profile information:</strong> Your chosen display name, gender selection, date of birth (for age verification), and your avatar build (the hair, eyes, brows and colors you picked).</li>
       <li><strong>Photos:</strong> If you use photo verification for tasks, those images are processed by our AI services for verification and are not stored on our servers after processing. The App no longer asks for a selfie; your avatar is built from presets.</li>
       <li><strong>Body progress photos (optional):</strong> If you choose to take monthly progress photos, they are stored privately in our Supabase Storage. Only you can access them via short-lived signed URLs. Photos never leave the device unless you explicitly enable cloud sync.</li>
-      <li><strong>Goals, habits, and tasks:</strong> The content you create within the App to track your personal development.</li>
+      <li><strong>Goals, habits, and tasks:</strong> The content you create within the App to track your personal development, including the plans built from your goals and the answers you give when setting one up. A copy is kept on our servers as part of your game backup (see Section 3).</li>
       <li><strong>Life domain entries (optional):</strong> If you choose to log entries for Finance, Sleep, Mind, Learning, or Recovery domains, the data stays on your device by default. You may opt in to cloud sync, in which case the entries are stored in our Supabase backend.</li>
       <li><strong>Food and macro data (optional):</strong> Meal logs, calorie / macro entries, and meal photos are stored locally by default. You may opt in to cloud sync. Meal photos sent for AI macro estimation are processed and discarded — not retained on our servers.</li>
       <li><strong>Body tracking data (optional):</strong> Weight entries are stored locally by default. You may opt in to cloud sync, in which case weight history is stored in our Supabase backend.</li>
@@ -155,7 +155,9 @@
     </ul>
 
     <h2>3. Data Storage</h2>
-    <p>Your game state (XP, level, streak, goals, habits, tasks, cosmetics, and avatar) is stored locally on your device using AsyncStorage. If you sign in, core profile data is synced to our Supabase backend for cross-device access, squad features, and account recovery.</p>
+    <p>Your game state (XP, level, streak, goals, plans, habits, tasks, history, coins, owned items, and avatar) is stored on your device. Core profile data (display name, level, XP, avatar, and equipped items) is also stored in our Supabase backend for squad features and account recovery.</p>
+    <p><strong>Game backup.</strong> So that your progress is not lost when the App is deleted or your phone is replaced, the App saves a backup copy of your game to our Supabase backend when you leave the App. This applies to guest accounts as well as signed-in accounts. The backup contains your goals, plans, habits, tasks, completion history, coins, owned and equipped items, quest progress, and display name. It does not contain life-domain entries, food or macro logs, weight entries, or photos, which follow the opt-in rules described below.</p>
+    <p>If you are signed in, the backup is restored when you sign in to the same account on a fresh install. If you use a guest account, the App keeps a random restore key in your device's keychain; the key is not linked to your identity and lets the same device find its backup again after the App is reinstalled. Only you can read your backup. You can delete it at any time with "Delete Account" in the App's settings, which also works for guest accounts.</p>
     <p>Photos uploaded for avatar creation or task verification are sent to third-party AI services for processing and are not retained on our servers after the response is generated.</p>
     <p>Body progress photos (when used) are stored in our private Supabase Storage bucket scoped to your user account. Access is enforced by per-user row-level security and short-lived signed URLs (60-second TTL). Photos are never indexed, shared, or used for any purpose other than displaying them back to you in the App.</p>
     <p>Life-domain data (Finance, Sleep, Mind, Learning, Recovery), food / macro logs, and body weight entries default to local-only. They are uploaded to our Supabase backend only if you explicitly enable the corresponding cloud-sync toggle in the App.</p>
@@ -207,7 +209,7 @@
     <p>The App is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us and we will delete it.</p>
 
     <h2>9. Data Retention and Deletion</h2>
-    <p>Local data is stored on your device and can be deleted by uninstalling the App. If you have synced data to our backend, you can request deletion of your account and all associated data by using the "Delete Account" option in the App's settings, or by contacting us at the email below. We will process deletion requests within 30 days.</p>
+    <p>Data stored on your device is removed when you uninstall the App. Uninstalling does not remove data held on our backend, including your game backup. To delete your account and all associated data, including the backup, use the "Delete Account" option in the App's settings (available to guest accounts too), or contact us at the email below. We will process deletion requests within 30 days.</p>
 
     <h2>10. Security</h2>
     <p>We implement reasonable security measures to protect your data. API keys for AI services are stored server-side and are never included in the app bundle. All network communication uses HTTPS encryption.</p>
