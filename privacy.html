@@ -130,6 +130,7 @@
     <p><strong>Information collected automatically:</strong></p>
     <ul>
       <li><strong>Usage analytics:</strong> We use Amplitude to collect anonymized usage data such as feature interactions, session duration, and app events. This data is not linked to your identity.</li>
+      <li><strong>Ad measurement (version 1.2.5 and later):</strong> When the App is installed or opened, and when you finish setup or start a trial or subscription, the App sends that event to Meta so we can tell which of our ads led to installs. The event includes basic device information (such as device model, operating system version, and app version) and an app-specific identifier created by Meta's software. We do not ask for tracking permission, and the App does not collect your device's advertising identifier (IDFA).</li>
       <li><strong>Crash reports:</strong> We use Sentry to collect crash reports and error logs to improve app stability. These may include device model, OS version, and stack traces.</li>
       <li><strong>Device information:</strong> Device type, operating system version, and app version for compatibility and debugging.</li>
       <li><strong>Push notification tokens:</strong> When you opt in to notifications, we store an Apple push token on our backend so we can deliver in-app event notifications (such as incoming Avatar Calls).</li>
@@ -152,6 +153,7 @@
       <li>To send push notifications you have opted into (task reminders, streak alerts, squad nudges).</li>
       <li>To analyze usage patterns and improve the App (via anonymized Amplitude analytics).</li>
       <li>To diagnose and fix bugs (via Sentry crash reporting).</li>
+      <li>To measure how our advertising performs (via Meta, as described in Section 1).</li>
     </ul>
 
     <h2>3. Data Storage</h2>
@@ -171,6 +173,7 @@
       <li><strong>Deepgram:</strong> Real-time speech-to-text transcription during Avatar Calls. Receives your voice recordings to transcribe what you said. Audio is processed in transit and discarded; no recordings are retained. <a href="https://deepgram.com/privacy">Privacy Policy</a></li>
       <li><strong>RevenueCat:</strong> Subscription and in-app purchase management. <a href="https://www.revenuecat.com/privacy">Privacy Policy</a></li>
       <li><strong>Amplitude:</strong> Anonymized usage analytics. <a href="https://amplitude.com/privacy">Privacy Policy</a></li>
+      <li><strong>Meta (Facebook / Instagram):</strong> Ad measurement, in version 1.2.5 of the App and later. See "Ad measurement" in Section 1 for what is sent. <a href="https://www.facebook.com/privacy/policy/">Privacy Policy</a></li>
       <li><strong>Sentry:</strong> Crash reporting and error tracking. <a href="https://sentry.io/privacy/">Privacy Policy</a></li>
       <li><strong>Apple / Google:</strong> Authentication via Sign in with Apple / Google Sign-In, and Apple HealthKit for on-device activity reads.</li>
     </ul>
