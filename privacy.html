@@ -96,7 +96,7 @@
 
   <div class="content">
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective date: November 22, 2026</p>
+    <p class="effective">Effective date: November 30, 2026</p>
 
     <p>Gamified Lives ("we", "us", or "our") operates the Gamified Lives mobile application (the "App"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use the App.</p>
 
@@ -113,7 +113,7 @@
       <li><strong>Food and macro data (optional):</strong> Meal logs, calorie / macro entries, and meal photos are stored locally by default. You may opt in to cloud sync. Meal photos sent for AI macro estimation are processed and discarded — not retained on our servers.</li>
       <li><strong>Body tracking data (optional):</strong> Weight entries are stored locally by default. You may opt in to cloud sync, in which case weight history is stored in our Supabase backend.</li>
       <li><strong>Chat messages:</strong> Messages sent to the AI Advisor are processed by our AI services and are not stored beyond the active session.</li>
-      <li><strong>Voice conversation audio:</strong> When you initiate an Avatar Call (premium voice feature), short audio clips of your speech are transmitted to our transcription provider for real-time speech-to-text. See Section 7 for details.</li>
+      <li><strong>Voice conversation audio:</strong> When you take an Avatar Call (a voice conversation with your coach), short audio clips of your speech are transmitted to our transcription provider for real-time speech-to-text. See Section 7 for details.</li>
     </ul>
 
     <p><strong>HealthKit data (Apple Health):</strong></p>
@@ -129,16 +129,18 @@
 
     <p><strong>Information collected automatically:</strong></p>
     <ul>
-      <li><strong>Usage analytics:</strong> We use Amplitude to collect anonymized usage data such as feature interactions, session duration, and app events. This data is not linked to your identity.</li>
-      <li><strong>Ad measurement (version 1.2.5 and later):</strong> When the App is installed or opened, and when you finish setup or start a trial or subscription, the App sends that event to Meta so we can tell which of our ads led to installs. The event includes basic device information (such as device model, operating system version, and app version) and an app-specific identifier created by Meta's software. We do not ask for tracking permission, and the App does not collect your device's advertising identifier (IDFA).</li>
+      <li><strong>Usage analytics:</strong> We use Amplitude to collect usage data such as feature interactions, session duration, and app events. It is tied to a random account ID, not to your name or email.</li>
+      <li><strong>App activity record:</strong> Our own backend keeps a small record for each account: when the App was first and last opened, the app version, how far you got through setup, which main features you have used, whether reminders are allowed, your time-zone offset, and your answer to "Where did you hear about us?" if you gave one. We use it to see what is working and so that anything we send you arrives in your daytime.</li>
+      <li><strong>Ad measurement (version 1.2.5 and later):</strong> When the App is installed or opened, and when you finish setup or start a trial or subscription, the App sends that event to Meta so we can tell which of our ads led to installs. The event includes basic device information (such as device model, operating system version, and app version) and an app-specific identifier created by Meta's software. For a trial or subscription it also says which plan was started and its price. Meta also receives the IP address the event is sent from. We do not ask for tracking permission, and the App does not collect your device's advertising identifier (IDFA). So that purchases can be matched to the ad that led to them, RevenueCat (our subscription provider) receives that Meta identifier and your device's vendor identifier, an ID Apple gives our apps on your device that cannot be used to follow you into other companies' apps.</li>
       <li><strong>Crash reports:</strong> We use Sentry to collect crash reports and error logs to improve app stability. These may include device model, OS version, and stack traces.</li>
       <li><strong>Device information:</strong> Device type, operating system version, and app version for compatibility and debugging.</li>
+      <li><strong>IP address:</strong> As with any internet service, our backend and the providers listed in Section 4 receive your IP address when the App connects to them. Our sign-in system keeps it with your session for security and so we can leave our own test devices out of our statistics. We do not use it to work out where you are.</li>
       <li><strong>Push notification tokens:</strong> When you opt in to notifications, we store an Apple push token on our backend so we can deliver in-app event notifications (such as incoming Avatar Calls).</li>
     </ul>
 
     <p><strong>Information we do NOT collect:</strong></p>
     <ul>
-      <li>Location data (GPS, IP-based, or otherwise)</li>
+      <li>Your location (we do not ask for GPS access and do not look up where your IP address is)</li>
       <li>Contacts or address book</li>
       <li>Browsing history outside the App</li>
       <li>Advertising identifiers (IDFA)</li>
@@ -196,16 +198,16 @@
     <p>You may opt in to push notifications for task reminders, streak alerts, and squad activity. You can disable notifications at any time through your device settings. All notification content is generated locally using templates — no personal data is transmitted for notification purposes.</p>
 
 <h2>7. Voice Conversations (Avatar Calls)</h2>
-<p>Gamified Lives offers AI-powered voice conversations ("Avatar Calls") as a premium feature. During these calls:</p>
+<p>Gamified Lives offers AI-powered voice conversations with your coach ("Avatar Calls"). During these calls:</p>
 <ul>
-  <li>Your microphone is used only while you hold the on-screen "Hold to Speak" button. Audio is not recorded otherwise.</li>
+  <li>Your microphone is used only during your own turn to speak: from when you press the speak button until you let go or, in version 1.2.5 and later, until you stop talking or tap again. Audio is not recorded otherwise.</li>
   <li>Each captured audio clip is sent to Deepgram for speech-to-text transcription. Deepgram processes the audio in-flight and does not retain recordings.</li>
   <li>The transcribed text is sent to Anthropic to generate the avatar's reply. The reply text is sent to OpenAI to synthesize the spoken audio you hear back.</li>
   <li>No raw audio recordings are ever stored on our servers or by any third-party.</li>
-  <li>A short text summary of each call (one to two sentences) is retained in your account history so you can review past conversations.</li>
-  <li>You can delete all call summaries at any time through the App's Settings, or delete your account entirely to remove all call data.</li>
+  <li>A short record of each call is kept with your account: a one to two sentence summary, any commitments you made, how long the call lasted, how many times you spoke, and your thumbs up or down if you gave one.</li>
+  <li>Deleting your account removes all call records. To have call records removed without deleting your account, email us at the address below.</li>
 </ul>
-<p>You must explicitly opt in to Avatar Calls in the App's Settings before any voice data is collected. You can revoke microphone permission at any time via iOS Settings → Gamified Lives → Microphone.</p>
+<p>Before your first call the App shows the AI consent screen described in Section 4, and no voice data is sent until you agree. You can revoke microphone permission at any time via iOS Settings → Gamified Lives → Microphone.</p>
 
     
     <h2>8. Children's Privacy</h2>
