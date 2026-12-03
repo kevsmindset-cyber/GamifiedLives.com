@@ -343,6 +343,8 @@
       </div>
       <div class="section-label">Guests, all time</div>
       <div class="tiles four" id="usGuestFunnel"></div>
+      <div class="section-label">Ages, all time</div>
+      <div class="tiles" id="usAges"></div>
     </section>
 
     <!-- FEEDBACK -->
@@ -1057,6 +1059,11 @@
         { label: "Made an account", value: fInt(gf.converted), more: "Signed in later and kept their game" },
         { label: "Guest to account", value: gf.conv_pct + "%" }
       ] : []);
+      var ag = a.ages || { bands: {}, reported: 0, total: 0 };
+      tiles("usAges", ["13-17", "18-24", "25-34", "35-44", "45+"].map(function (k) {
+        var n = (ag.bands || {})[k] || 0;
+        return { label: k === "45+" ? "45 and over" : k.replace("-", " to "), value: pc(n, ag.reported), more: fInt(n) + " of " + fInt(ag.reported) + " with an age" };
+      }).concat([{ label: "No age yet", value: fInt(Math.max(0, (ag.total || 0) - (ag.reported || 0))), more: "Older app versions do not send an age range" }]));
     }
 
     function retTable(rows, nameKey, nameLabel) {
