@@ -87,8 +87,23 @@
     .note { font-size: 12px; color: var(--text-3); }
     .spacer { flex: 1; }
     .fixed-note { display: none; }
-    body[data-tab="retention"] .filters .ranged { opacity: 0.4; pointer-events: none; }
+    body[data-tab="retention"] .filters .ranged, body[data-tab="feedback"] .filters .ranged { opacity: 0.4; pointer-events: none; }
     body[data-tab="retention"] .fixed-note { display: inline; }
+    body[data-tab="feedback"] .feedback-note { display: inline; }
+    .feedback-note { display: none; }
+    .tabs .count[hidden] { display: none; }
+    .tabs .count { display: inline-block; margin-left: 6px; min-width: 18px; padding: 1px 6px; border-radius: 9999px; background: var(--bad); color: #FFFFFF; font-size: 11px; font-weight: 800; text-align: center; }
+    .fb-list { display: grid; gap: 12px; margin-top: 10px; }
+    .fb { background: var(--card); border-radius: 22px; padding: 18px 20px; box-shadow: var(--shadow); }
+    .fb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .fb-kind { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); background: var(--section); border-radius: 9999px; padding: 4px 10px; }
+    .fb-new { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: var(--bad); border-radius: 9999px; padding: 4px 10px; }
+    .fb-stars { font-size: 13px; letter-spacing: 1px; color: var(--text); }
+    .fb-stars .off { color: var(--text-3); opacity: 0.45; }
+    .fb-when { font-size: 12.5px; color: var(--text-3); margin-left: auto; }
+    .fb-msg { margin: 12px 0 10px; font-size: 15px; line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .fb-who { font-size: 12.5px; color: var(--text-2); }
+    .fb-who .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
 
     /* layout */
     .tab { display: none; }
@@ -210,6 +225,7 @@
         <button data-tab="users">Users</button>
         <button data-tab="retention">Retention &amp; onboarding</button>
         <button data-tab="website">Website</button>
+        <button data-tab="feedback">Feedback<span class="count" id="fbCount" hidden></span></button>
       </div>
       <div class="filters">
         <div class="seg ranged" id="presetSeg">
@@ -233,6 +249,7 @@
         <span class="spacer"></span>
         <span class="note ranged">Drag across any chart to zoom in on those days</span>
         <span class="note fixed-note">These panels use fixed windows; the date filter does not apply here.</span>
+        <span class="note feedback-note">Everything people have sent, newest first; the date filter does not apply here.</span>
       </div>
     </div>
 
@@ -326,6 +343,13 @@
       </div>
       <div class="section-label">Guests, all time</div>
       <div class="tiles four" id="usGuestFunnel"></div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="tab" data-tab="feedback">
+      <div class="tiles four" id="fbTiles"></div>
+      <div class="section-label">What people wrote in Settings → Share feedback &amp; ideas</div>
+      <div class="fb-list" id="fbList"></div>
     </section>
 
     <!-- RETENTION -->
@@ -1136,6 +1160,33 @@
     }
 
     // ── controls ──
+    // ── Feedback ────────────────────────────────────────────────────────────────
+    // "New" means newer than the last time this tab was opened in this browser.
+    var FB_SEEN_KEY = "gl_dash_feedback_seen", fbShownSince = null;
+    function fbSeen() { try { return Number(localStorage.getItem(FB_SEEN_KEY)) || 0; } catch (e) { return 0; } }
+    function fbItems() { return (data && data.app && data.app.feedback) || []; }
+    function fbNewCount() { var seen = fbSeen(); return fbItems().filter(function (f) { return tms(f.at) > seen; }).length; }
+    var FB_KIND = { idea: "Idea", bug: "Bug", love: "What I love", other: "Something else" };
+    function renderFeedback() {
+      var items = fbItems(), now = Date.now();
+      if (fbShownSince === null) fbShownSince = fbSeen();          // keep the "New" tags for this visit to the tab
+      var rated = items.filter(function (f) { return f.rating != null; });
+      var avg = rated.length ? rated.reduce(function (n, f) { return n + f.rating; }, 0) / rated.length : null;
+      var last30 = items.filter(function (f) { return now - tms(f.at) < 30 * 86400000; }).length;
+      tiles("fbTiles", [
+        { label: "Messages", value: String(items.length), more: "all time" },
+        { label: "Last 30 days", value: String(last30) },
+        { label: "Average rating", value: avg == null ? "—" : avg.toFixed(1) + " of 5", more: rated.length ? rated.length + " rated" : "nobody has rated yet" },
+        { label: "Bugs reported", value: String(items.filter(function (f) { return f.category === "bug"; }).length), more: "all time" }
+      ]);
+      $("fbList").innerHTML = items.length ? items.map(function (f) {
+        var stars = f.rating == null ? "" : '<span class="fb-stars" title="' + esc(f.rating) + ' of 5">' + "★★★★★".slice(0, f.rating) + '<span class="off">' + "★★★★★".slice(f.rating) + "</span></span>";
+        var who = [f.name ? esc(f.name) : "No name", f.level != null ? "level " + esc(f.level) : "", f.version ? "version " + esc(f.version) : "", f.uid ? 'account <span class="mono">' + esc(f.uid) + "</span>" : "", f.test ? "test account" : ""].filter(Boolean).join(" · ");
+        return '<div class="fb"><div class="fb-top">' + (tms(f.at) > fbShownSince ? '<span class="fb-new">New</span>' : "") + '<span class="fb-kind">' + esc(FB_KIND[f.category] || f.category || "Message") + "</span>" + stars + '<span class="fb-when">' + esc(fmtDay(msDay(tms(f.at)), true)) + ", " + esc(new Date(tms(f.at)).toISOString().slice(11, 16)) + ' UTC</span></div><div class="fb-msg">' + esc(f.message) + '</div><div class="fb-who">' + who + "</div></div>";
+      }).join("") : '<div class="card"><div class="empty">Nobody has sent feedback yet.</div></div>';
+      if (items.length) { try { localStorage.setItem(FB_SEEN_KEY, String(Math.max.apply(null, items.map(function (f) { return tms(f.at); })))); } catch (e) {} }
+    }
+
     function renderControls() {
       var r = currentRange();
       document.body.setAttribute("data-tab", state.tab);
@@ -1152,6 +1203,9 @@
       $("rangeText").textContent = fmtSpan(r.from, r.to) + " · " + spanWords(r);
       var dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
       $("themeBtn").textContent = dark ? "Light" : "Dark";
+      if (state.tab !== "feedback") fbShownSince = null;
+      var fbN = state.tab === "feedback" ? 0 : fbNewCount();
+      $("fbCount").hidden = !fbN; $("fbCount").textContent = fbN;
     }
 
     function renderAll() {
@@ -1166,6 +1220,7 @@
       else if (state.tab === "revenue") renderRevenue(r, p, B);
       else if (state.tab === "users") renderUsers(r, p, B);
       else if (state.tab === "retention") renderRetention();
+      else if (state.tab === "feedback") renderFeedback();
     }
 
     function apply() { savePrefs(); renderAll(); load(); }
