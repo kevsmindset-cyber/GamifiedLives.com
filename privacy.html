@@ -96,7 +96,7 @@
 
   <div class="content">
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective date: November 30, 2026</p>
+    <p class="effective">Effective date: December 3, 2026</p>
 
     <p>Gamified Lives ("we", "us", or "our") operates the Gamified Lives mobile application (the "App"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use the App.</p>
 
@@ -105,8 +105,9 @@
     <p><strong>Information you provide directly:</strong></p>
     <ul>
       <li><strong>Account information:</strong> When you sign in with Apple or Google, we receive your name and email address (or a relay email if you use Apple's Hide My Email).</li>
-      <li><strong>Profile information:</strong> Your chosen display name, gender selection, date of birth (for age verification), and your avatar build (the hair, eyes, brows and colors you picked).</li>
-      <li><strong>Photos:</strong> If you use photo verification for tasks, those images are processed by our AI services for verification and are not stored on our servers after processing. The App no longer asks for a selfie; your avatar is built from presets.</li>
+      <li><strong>Profile information:</strong> Your chosen display name, gender selection, and your avatar build (the hair, eyes, brows and colors you picked).</li>
+      <li><strong>Date of birth and age range:</strong> The App asks for your date of birth once, to confirm you are old enough to use it. The date itself stays on your device and is not sent to us. From version 1.3.0, the App sends us only the age range it falls in (13 to 17, 18 to 24, 25 to 34, 35 to 44, or 45 and over), stored with your account ID, so that we can understand who uses the App.</li>
+      <li><strong>Photos:</strong> If you use photo verification for tasks, those images are processed by our AI services for verification and are not stored on our servers after processing. The App no longer asks for a selfie; your avatar is built from presets. Selfies that earlier versions of the App uploaded were deleted from our servers on December 3, 2026, and our servers no longer accept them; if you took one, the only copy is on your device.</li>
       <li><strong>Body progress photos (optional):</strong> If you choose to take monthly progress photos, they are stored privately in our Supabase Storage. Only you can access them via short-lived signed URLs. Photos never leave the device unless you explicitly enable cloud sync.</li>
       <li><strong>Goals, habits, and tasks:</strong> The content you create within the App to track your personal development, including the plans built from your goals and the answers you give when setting one up. A copy is kept on our servers as part of your game backup (see Section 3).</li>
       <li><strong>Life domain entries (optional):</strong> If you choose to log entries for Finance, Sleep, Mind, Learning, or Recovery domains, the data stays on your device by default. You may opt in to cloud sync, in which case the entries are stored in our Supabase backend.</li>
@@ -170,7 +171,7 @@
     <p>We use the following third-party services that may process your data according to their own privacy policies:</p>
     <ul>
       <li><strong>Supabase:</strong> Backend database, authentication, file storage, and edge functions. <a href="https://supabase.com/privacy">Privacy Policy</a></li>
-      <li><strong>Anthropic (Claude):</strong> Powers the AI Coach, weekly reports, daily quests, habit clarification, and structured photo analysis (food macros, workout stats, etc.). Receives your chat messages, mood and journal entries, and your goal/habit summaries when you use AI Coach features. Audio and text content sent for processing is governed by <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>. Anthropic does not train models on data sent via its API.</li>
+      <li><strong>Anthropic (Claude):</strong> Powers the AI Coach, weekly reports, daily quests, habit clarification, and structured photo analysis (food macros, workout stats, etc.). Receives your chat messages, mood and journal entries, and your goal/habit summaries when you use AI Coach features. For Premium members, the coach that writes your daily quest also receives what you told the App since the day before: your mood check-in, the note you wrote after a plan session, whether you said the day's tasks were too easy or too much, and the commitments from your last voice call. Audio and text content sent for processing is governed by <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>. Anthropic does not train models on data sent via its API.</li>
       <li><strong>OpenAI:</strong> Powers voice synthesis for Avatar Calls. Receives short text when generating your coach's voice for AI calls. Governed by <a href="https://openai.com/policies/privacy-policy">OpenAI's privacy policy</a>. OpenAI does not train models on data sent via its API.</li>
       <li><strong>Deepgram:</strong> Real-time speech-to-text transcription during Avatar Calls. Receives your voice recordings to transcribe what you said. Audio is processed in transit and discarded; no recordings are retained. <a href="https://deepgram.com/privacy">Privacy Policy</a></li>
       <li><strong>RevenueCat:</strong> Subscription and in-app purchase management. <a href="https://www.revenuecat.com/privacy">Privacy Policy</a></li>
@@ -192,7 +193,8 @@
 
     <h2>5. Data Sharing</h2>
     <p>We do not sell, rent, or trade your personal information to third parties. We share data only as described in this policy (with the third-party services listed above) and as required by law.</p>
-    <p>If you join a squad, your display name, level, streak, and daily task count are visible to other squad members.</p>
+    <p>If you join a squad, the other members of that squad can see your display name, your hero and what it is wearing, your level, streak, daily task count and time played, the messages you write in the squad chat, how much damage you have dealt to the squad's weekly boss, and short lines the App adds to the squad feed when you finish a task or reach a new level. Those lines never include the name or text of your tasks.</p>
+    <p>Communities are open groups. If you join one or post in one, your posts and replies, with your display name, hero and level, can be seen by other people who use the App. You can delete your own posts at any time.</p>
 
     <h2>6. Push Notifications</h2>
     <p>You may opt in to push notifications for task reminders, streak alerts, and squad activity. You can disable notifications at any time through your device settings. All notification content is generated locally using templates — no personal data is transmitted for notification purposes.</p>
@@ -205,6 +207,7 @@
   <li>The transcribed text is sent to Anthropic to generate the avatar's reply. The reply text is sent to OpenAI to synthesize the spoken audio you hear back.</li>
   <li>No raw audio recordings are ever stored on our servers or by any third-party.</li>
   <li>A short record of each call is kept with your account: a one to two sentence summary, any commitments you made, how long the call lasted, how many times you spoke, and your thumbs up or down if you gave one.</li>
+  <li>From version 1.3.0, the commitments from your most recent call (or, if the call ended before a summary was written, the last thing you said) are also saved with your game on your device, and so in your game backup, so that your coach can show them on your Home screen for three days and offer to add them to your task list.</li>
   <li>Deleting your account removes all call records. To have call records removed without deleting your account, email us at the address below.</li>
 </ul>
 <p>Before your first call the App shows the AI consent screen described in Section 4, and no voice data is sent until you agree. You can revoke microphone permission at any time via iOS Settings → Gamified Lives → Microphone.</p>
