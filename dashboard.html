@@ -249,7 +249,7 @@
         <span class="spacer"></span>
         <span class="note ranged">Drag across any chart to zoom in on those days</span>
         <span class="note fixed-note">These panels use fixed windows; the date filter does not apply here.</span>
-        <span class="note feedback-note">Everything people have sent, newest first; the date filter does not apply here.</span>
+        <span class="note feedback-note">Everything people have sent or reported, newest first; the date filter does not apply here.</span>
       </div>
     </div>
 
@@ -350,6 +350,8 @@
     <!-- FEEDBACK -->
     <section class="tab" data-tab="feedback">
       <div class="tiles four" id="fbTiles"></div>
+      <div class="section-label">Reports and blocks from squad chat, communities and profiles</div>
+      <div class="fb-list" id="rpList"></div>
       <div class="section-label">What people wrote in Settings → Share feedback &amp; ideas</div>
       <div class="fb-list" id="fbList"></div>
     </section>
@@ -1172,7 +1174,10 @@
     var FB_SEEN_KEY = "gl_dash_feedback_seen", fbShownSince = null;
     function fbSeen() { try { return Number(localStorage.getItem(FB_SEEN_KEY)) || 0; } catch (e) { return 0; } }
     function fbItems() { return (data && data.app && data.app.feedback) || []; }
-    function fbNewCount() { var seen = fbSeen(); return fbItems().filter(function (f) { return tms(f.at) > seen; }).length; }
+    function rpItems() { return (data && data.app && data.app.reports) || []; }
+    function fbNewCount() { var seen = fbSeen(); return fbItems().concat(rpItems()).filter(function (f) { return tms(f.at) > seen; }).length; }
+    var RP_KIND = { squad_message: "Squad message", community_post: "Community post", community_reply: "Community reply", profile: "Profile" };
+    var RP_REASON = { spam: "Spam or a scam", harassment: "Harassment or hate", sexual_or_violent: "Sexual or violent content", self_harm: "Self-harm", other: "Something else", blocked: "Blocked this person" };
     var FB_KIND = { idea: "Idea", bug: "Bug", love: "What I love", other: "Something else" };
     function renderFeedback() {
       var items = fbItems(), now = Date.now();
@@ -1186,12 +1191,19 @@
         { label: "Average rating", value: avg == null ? "—" : avg.toFixed(1) + " of 5", more: rated.length ? rated.length + " rated" : "nobody has rated yet" },
         { label: "Bugs reported", value: String(items.filter(function (f) { return f.category === "bug"; }).length), more: "all time" }
       ]);
+      var reps = rpItems();
+      $("rpList").innerHTML = reps.length ? reps.map(function (x) {
+        var again = reps.filter(function (y) { return y.about === x.about; }).length;
+        var who = ['about account <span class="mono">' + esc(x.about) + "</span>" + (again > 1 ? " (" + again + " times in this list)" : ""), x.by ? 'from account <span class="mono">' + esc(x.by) + "</span>" : "sender deleted their account", x.item ? 'item <span class="mono">' + esc(x.item) + "</span>" : "", x.test ? "test account" : ""].filter(Boolean).join(" · ");
+        return '<div class="fb"><div class="fb-top">' + (tms(x.at) > fbShownSince ? '<span class="fb-new">New</span>' : "") + '<span class="fb-kind">' + esc(RP_REASON[x.reason] || x.reason || "Report") + '</span><span class="fb-kind">' + esc(RP_KIND[x.kind] || x.kind || "") + '</span><span class="fb-when">' + esc(fmtDay(msDay(tms(x.at)), true)) + ", " + esc(new Date(tms(x.at)).toISOString().slice(11, 16)) + ' UTC</span></div><div class="fb-msg">' + (x.excerpt ? esc(x.excerpt) : '<span style="color:var(--text-3)">No text was attached.</span>') + '</div><div class="fb-who">' + who + "</div></div>";
+      }).join("") : '<div class="card"><div class="empty">Nobody has reported or blocked anyone yet. A reported item is hidden only for the person who reported it; everyone else still sees it until it is removed.</div></div>';
       $("fbList").innerHTML = items.length ? items.map(function (f) {
         var stars = f.rating == null ? "" : '<span class="fb-stars" title="' + esc(f.rating) + ' of 5">' + "★★★★★".slice(0, f.rating) + '<span class="off">' + "★★★★★".slice(f.rating) + "</span></span>";
         var who = [f.name ? esc(f.name) : "No name", f.level != null ? "level " + esc(f.level) : "", f.version ? "version " + esc(f.version) : "", f.uid ? 'account <span class="mono">' + esc(f.uid) + "</span>" : "", f.test ? "test account" : ""].filter(Boolean).join(" · ");
         return '<div class="fb"><div class="fb-top">' + (tms(f.at) > fbShownSince ? '<span class="fb-new">New</span>' : "") + '<span class="fb-kind">' + esc(FB_KIND[f.category] || f.category || "Message") + "</span>" + stars + '<span class="fb-when">' + esc(fmtDay(msDay(tms(f.at)), true)) + ", " + esc(new Date(tms(f.at)).toISOString().slice(11, 16)) + ' UTC</span></div><div class="fb-msg">' + esc(f.message) + '</div><div class="fb-who">' + who + "</div></div>";
       }).join("") : '<div class="card"><div class="empty">Nobody has sent feedback yet.</div></div>';
-      if (items.length) { try { localStorage.setItem(FB_SEEN_KEY, String(Math.max.apply(null, items.map(function (f) { return tms(f.at); })))); } catch (e) {} }
+      var seenAll = items.concat(reps);
+      if (seenAll.length) { try { localStorage.setItem(FB_SEEN_KEY, String(Math.max.apply(null, seenAll.map(function (f) { return tms(f.at); })))); } catch (e) {} }
     }
 
     function renderControls() {
