@@ -14,8 +14,14 @@
   </url>
   <!-- BLOG POSTS (newest first) -->
   <url>
+    <loc>https://gamifiedlives.com/blog/gamified-to-do-list-apps-2027</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gamifiedlives.com/blog/habitica-alternatives-2027</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -33,7 +39,7 @@
   </url>
   <url>
     <loc>https://gamifiedlives.com/blog/best-habit-tracker-apps-2027</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -51,13 +57,13 @@
   </url>
   <url>
     <loc>https://gamifiedlives.com/blog/how-to-gamify-your-life</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gamifiedlives.com/blog/best-rpg-habit-trackers-2027</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
