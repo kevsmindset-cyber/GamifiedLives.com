@@ -14,6 +14,12 @@
   </url>
   <!-- BLOG POSTS (newest first) -->
   <url>
+    <loc>https://gamifiedlives.com/blog/best-lifemaxxing-apps-2027</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gamifiedlives.com/blog/gamified-to-do-list-apps-2027</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -51,13 +57,13 @@
   </url>
   <url>
     <loc>https://gamifiedlives.com/blog/dawg-vs-lock-in-vs-gamified-lives</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gamifiedlives.com/blog/how-to-gamify-your-life</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
