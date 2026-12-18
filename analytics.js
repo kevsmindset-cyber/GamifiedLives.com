@@ -22,7 +22,8 @@
   function channelFrom(refHost, utmSource) {
     var s = (utmSource || refHost || "").toLowerCase();
     if (!s) return "direct";
-    if (s.indexOf("t.co") > -1 || s.indexOf("twitter") > -1 || s.indexOf("x.com") > -1) return "x";
+    if (s.indexOf("chatgpt") > -1 || s.indexOf("openai") > -1) return "chatgpt";
+    if (/(^|\.)(t\.co|x\.com)$/.test(s) || s.indexOf("twitter") > -1) return "x";
     if (s.indexOf("tiktok") > -1) return "tiktok";
     if (s.indexOf("instagram") > -1 || s.indexOf("ig.me") > -1) return "instagram";
     if (s.indexOf("youtu") > -1) return "youtube";
